@@ -117,7 +117,7 @@ what changes, how it behaves, and when it is finished without reading any code.
 ## 3. Rules         — numbered, one line each; what must always hold
 ## 4. Flows         — **A. <Scenario>** then numbered steps; one flow per scenario
 ## 5. Done when     — [ ] checkable outcomes a reviewer verifies
-## 6. Build         — N PRs, each shippable alone: what it delivers (Flows A, B); Reuse / New / DB change
+## 6. Build         — one PR per repo, short enough to review: what it delivers; Reuse / New / DB change
 ## 7. Open / unsure — decision or unknown, plus the recommended pick
 ## 8. Verify        — tests per flow, then a live check per flow
 ```
@@ -131,7 +131,7 @@ gh issue create --title "Issue Title" --body "Description"
 
 **Key principles when creating issues:**
 - **Re-plan to force code reuse**: Before implementing, have Claude analyze existing patterns and architectures to maximize code reuse
-- **Break up changes into separate issues**: Large features should be decomposed into smaller, manageable issues that can be worked independently
+- **As few issues as the work needs**: Start from one. Split only when it would be too big to review, or when parts ship at different times
 - **Be pragmatic about modifications**: Focus on targeted changes rather than large rewrites. Modify only what's necessary to achieve the goal
 
 ### Setting Up a Design Agent
