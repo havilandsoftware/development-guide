@@ -49,9 +49,10 @@ CI configuration standards live in
 We follow a more consolidated/feature centric version of `git flow` as a branching strategy.
 1. When work begins, the **developer** checks out and pulls code from main branch.
 2. They then create a branch using the ticket name, e.g. `git checkout -b HS-1234-build-something`.  
-3. All changes associated with that ticket should be committed in the branch.  
-4. When the person is ready, they should push the branch and create a `pull request` in github.  A pull request allows the development team the chance to provide feedback and approve the changes.  
-5. Once approved by a **peer** and the application is built through the CI/CD system, the **developer** is responsible for merging the changes into the `main` branch.
+3. All changes associated with that ticket should be committed in the branch. **One ticket, one pull request:** if you find extra work, agree it with the team and add it to the same ticket and pull request. Open a second only when another repo must change, or when asked. Many small pull requests are harder to review than one short one.  
+4. When the person is ready, they run the tests locally, then push the branch and create a `pull request` in github.  A pull request allows the development team the chance to provide feedback and approve the changes.  Keep the changes and the description short enough for a person to read.  
+5. They comment on the ticket: what changed, what was tested, what is left, and the link to the pull request. Starting the branch name with the ticket key is what connects the two.  
+6. Once approved by a **peer** and the application is built through the CI/CD system, the **developer** is responsible for merging the changes into the `main` branch.
 
 
 ## Documentation

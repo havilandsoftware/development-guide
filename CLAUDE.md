@@ -43,7 +43,7 @@ When creating or updating documentation in this repository:
 ### Git & Branching Standards
 The team follows a feature-centric variant of git flow:
 1. Branch naming: `HS-####-descriptive-name` (based on ticket number)
-2. All changes require pull requests
+2. All changes require a pull request: one short one per ticket. Run the tests before pushing, and comment the status on the ticket
 3. PRs must be peer-reviewed and approved
 4. Merging strategy: **squash merge only**
 5. Default branch: `main`
