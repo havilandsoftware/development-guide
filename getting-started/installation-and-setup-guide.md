@@ -80,8 +80,10 @@ terminal so `~/.local/bin` is on your `PATH`.
 uv tool install innoday
 ```
 
-Then follow **Get started** and **Use it with Claude** on InnoDay's
-[PyPI page](https://pypi.org/project/innoday/) to sign in, set up your projects and connect Claude Code. More on how we
+Then, once [SSH to GitHub](#create-an-ssh-key-and-add-it-to-github) works and Claude Code is
+installed, follow **Get started** and **Use it with Claude** on InnoDay's
+[PyPI page](https://pypi.org/project/innoday/) to sign in, set up your projects and connect Claude Code.
+Setting up a project clones its repos, which fails until GitHub access works. More on how we
 use it: [InnoDay](../technologies/innoday.md).
 
 **Node.js — install via nvm, not your system package manager:**
