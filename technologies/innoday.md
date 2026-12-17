@@ -47,6 +47,7 @@ innoday tickets create                    # create a ticket
 innoday status                            # am I OK, and is this project OK?
 innoday whoami                            # who am I signed in as?
 innoday ping api                          # is the API reachable?
+innoday blastoff                          # what the release contains; --release tags it
 ```
 
 ## Use the CLI, not the API

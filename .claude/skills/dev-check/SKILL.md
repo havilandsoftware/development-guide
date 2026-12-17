@@ -37,7 +37,8 @@ order, and stop at the first that applies:
 1. **An argument was passed** (`/dev-check 2026-07-29.csv`) — a local path if it exists, otherwise
    that name under `https://raw.githubusercontent.com/havilandsoftware/development-guide/main/radar/`, or a URL used as-is.
 2. **You are inside a clone of this guide** (a `radar/` folder next to `.claude/skills/dev-check/`) —
-   the local `radar/*.csv` whose name sorts last, so unmerged radar edits can be tested.
+   the local file named in `radar/LATEST`, so unmerged radar edits can be tested. Read `LATEST`
+   rather than sorting names yourself: `ls` and `sort` order depends on the locale.
 3. **Otherwise the published radar** named in `https://raw.githubusercontent.com/havilandsoftware/development-guide/main/radar/LATEST`.
 4. **Offline** — `radar.csv` in this skill's base directory, which `install.sh` put there.
 
