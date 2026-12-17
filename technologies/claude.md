@@ -86,8 +86,8 @@ repeatedly:
 - **Never put credentials in the MCP command line** — they end up in shell history and in
   `claude mcp list` output. Have the server read them from its own config file.
 
-Internal tooling: see [InnoDay](innoday.md) for that server's setup, including a
-configuration gotcha that produces exactly the `401` symptom described above.
+Internal tooling: see [InnoDay](innoday.md) for that server's setup. Its plugin brings the MCP
+server and skills in one step; an MCP `401` while the CLI works is the cached-config case above.
 
 ## Best Practices
 

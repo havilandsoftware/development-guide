@@ -9,7 +9,7 @@ needs before opening any project. Tiers 2 and 3 are installed on demand and are 
 
 | Tier | What | When to install |
 |------|------|-----------------|
-| **1 — Core** | Git, uv, Python, nvm/Node, Docker, `gh`, Claude Code, InnoDay, linters | Onboarding. Required. |
+| **1 — Core** | Git, `gh`, uv, InnoDay, Claude Code, Python, nvm/Node, Docker, linters | Onboarding. Required. |
 | **1 — Platform** | Supabase, Vercel, AWS CLI, gcloud; security scanners (semgrep, bandit, gitleaks, trivy) | Onboarding, or when you first deploy to them or scan code. |
 | **2 — Project-specific** | Angular, Amplify, clasp | Only when you take on a project that uses it. |
 | **3 — DevOps** | Railway, kubectl, Terraform, Helm, Minikube, Zapier | Only if you do infrastructure work. |
@@ -30,7 +30,7 @@ Create these before installing anything — several installers ask you to log in
 - Slack
 - GitHub
 - Linear
-- InnoDay
+- InnoDay — an organization admin adds you by email; you sign in with that address
 - Google
 - AWS
 - Supabase
@@ -46,18 +46,19 @@ optional.
 
 ### Tier 1 — Core Toolchain
 
-Everyone installs all of these, whatever you work on.
+Everyone installs all of these, whatever you work on, in this order. InnoDay comes early:
+every project is set up through it.
 
 | Tool | Install |
 |------|---------|
 | Git | `install-git.sh` (Ubuntu) or [git-scm.com](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) |
 | GitHub CLI (`gh`) | `install-gh.sh` (Ubuntu/Debian) or [cli.github.com](https://cli.github.com/) |
+| uv | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| InnoDay CLI | `uv tool install innoday`, then `innoday login` — see [InnoDay first](#innoday-first) |
+| Claude Code CLI | `curl -fsSL https://claude.ai/install.sh \| bash` |
+| Python | Provisioned per-project by `uv` — see below |
 | nvm | [nvm-sh/nvm](https://github.com/nvm-sh/nvm#installing-and-updating) |
 | Node.js | `nvm install 24 && nvm alias default 24` |
-| uv | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
-| Python | Provisioned per-project by `uv` — see below |
-| Claude Code CLI | `npm install -g @anthropic-ai/claude-code` |
-| InnoDay CLI | `uv tool install innoday` — see [InnoDay](../technologies/innoday.md) |
 | Docker Engine | `install-docker.sh` (Ubuntu/Debian) or [docs.docker.com](https://docs.docker.com/engine/install/ubuntu) |
 
 The [`sh/`](../sh) scripts exist because these `sudo`-gated, piped installs break when a long
@@ -69,6 +70,28 @@ bash <(curl -fsSL https://raw.githubusercontent.com/havilandsoftware/development
 
 Swap in `install-gh.sh` or `install-docker.sh` for the others. On another distro, use the
 linked docs.
+
+#### InnoDay first
+
+As soon as uv is installed, install InnoDay and sign in. The sign-in is the only credential;
+there is no team secret.
+
+```bash
+uv tool install innoday
+innoday login            # opens your browser
+innoday whoami
+```
+
+Once Claude Code is installed, add the InnoDay plugin from inside Claude Code. It brings the
+MCP server and the `/innoday:*` skills:
+
+```
+/plugin marketplace add havilandsoftware/innoday
+/plugin install innoday@innoday
+```
+
+You set up your first project under [Setup](#onboard-your-first-project), once SSH to GitHub
+works. Details and troubleshooting: [InnoDay](../technologies/innoday.md).
 
 **Node.js — install via nvm, not your system package manager:**
 
@@ -212,6 +235,21 @@ git clone git@github.com:havilandsoftware/development-guide.git
 That proves SSH works and gives you the `/interview` skill. You do not need the clone for
 `/dev-check` — see the next section.
 
+### Onboard Your First Project
+
+InnoDay clones every repo of a project into `~/workspaces/<org>/<project>` and writes the
+`.innoday/project.yml` every tool reads, so you never clone project repos by hand:
+
+```bash
+innoday projects list            # projects you can reach, each with its init command
+innoday init <org>/<project>
+cd ~/workspaces/<org>/<project>
+innoday status                   # you, the project, its GitHub and board
+```
+
+`innoday init` with no argument sets up every project you can reach. See
+[InnoDay](../technologies/innoday.md) for keeping it current.
+
 ### Install WSL (Windows only)
 
 *Skip this section on macOS and Linux.*
@@ -237,8 +275,8 @@ cd ~ && claude
 > /dev-check
 ```
 
-It reports your core toolchain, git config, SSH access, and the InnoDay CLI and MCP server,
-with a copy-pasteable fix for anything missing.
+It reports your core toolchain, git config, SSH access, and InnoDay (CLI, sign-in and MCP
+server), with a copy-pasteable fix for anything missing.
 
 **You are not done onboarding until every ❌ is resolved.** Warnings are fine to leave — they
 flag platform CLIs you may not need yet. Run it again from *inside* a project to find out

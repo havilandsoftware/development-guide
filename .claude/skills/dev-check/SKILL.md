@@ -225,11 +225,12 @@ claude mcp list 2>/dev/null
 ```
 
 Give it 90 seconds: it health-checks every configured server, and one slow server can hold it up.
-Look for a server named `innoday`. Connected → ✅ / Error or absent → ❌, fix
-`claude mcp add innoday -- mcp-server-innoday`. If `claude mcp list` itself fails, ⚠️ WARN — the
-Claude Code CLI is unavailable, which Step 2 already reported.
-
-State which profile you checked in the report.
+Look for a server whose name contains `innoday` (the plugin's shows as `plugin:innoday:…`).
+Connected → ✅ / Error or absent → ❌, fix by installing the InnoDay plugin from inside Claude Code
+(`/plugin marketplace add havilandsoftware/innoday`, then `/plugin install innoday@innoday`), or for
+the MCP server alone, `claude mcp add innoday -- uvx --from innoday mcp-server-innoday`. If
+`claude mcp list` itself fails, ⚠️ WARN — the Claude Code CLI is unavailable, which Step 2 already
+reported.
 
 ---
 
@@ -374,8 +375,8 @@ One table per section, in this order: context, Tier 1, git/SSH, InnoDay, project
 
 | Check | Status |
 |-------|--------|
-| CLI installed | ✅ v0.1.87b0 |
-| signed in | ✅ profile `dev` |
+| CLI installed | ✅ v1.1.7 |
+| signed in | ✅ |
 | `ping api` | ⚠️ API unreachable — `innoday config show` |
 | Claude Code MCP | ✅ connected |
 

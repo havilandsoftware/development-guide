@@ -24,47 +24,66 @@ working directory, by walking up to find `.innoday/project.yml`. There is no glo
 
 ## Install
 
-```bash
-uv tool install innoday
-innoday config init
-```
+Install InnoDay early in [machine setup](../getting-started/installation-and-setup-guide.md),
+straight after uv: every project is set up through it. The minimum version is in the
+[radar](../radar/).
 
-Verify with `innoday --version`, then `innoday orgs current` to confirm it resolved your
-identity. Upgrade later with `uv tool upgrade innoday`.
+1. **Install the CLI.** One package gives you both the `innoday` CLI and its MCP server.
 
-### MCP server
+   ```bash
+   uv tool install innoday
+   innoday --version
+   ```
 
-Register the MCP server so Claude Code can read and write InnoDay directly:
+2. **Sign in.** `innoday login` opens your browser. Sign in with the email address you were
+   added with. The sign-in is kept in your OS keyring, and it is the only credential: there
+   is no team secret or config file to fill in.
 
-```bash
-claude mcp add innoday -- mcp-server-innoday
-```
+   ```bash
+   innoday login
+   innoday whoami          # who you are signed in as
+   ```
 
-It reads the same `~/.innoday/config.json` the CLI uses — no additional environment
-variables. Confirm with `claude mcp list`.
+   For CI or a script, set `INNODAY_TOKEN` instead of signing in. Never commit a token or
+   paste it into a ticket; keep it in the password manager.
 
-If MCP calls return `401` while the CLI works, the server started before the config was
-complete and cached the old values. Reconnect it with `/mcp reconnect`.
+3. **Add InnoDay to Claude Code.** The plugin brings the MCP server and the `/innoday:*`
+   skills in one step. It needs GitHub access to the `havilandsoftware` organization.
 
-### Gated APIs and the team secret
+   ```
+   /plugin marketplace add havilandsoftware/innoday
+   /plugin install innoday@innoday
+   ```
 
-A deployed InnoDay API gates every non-public route behind a team secret sent as an
-`X-Team-Secret` header. `innoday config init` does **not** seed it, so a machine can
-have the CLI installed and MCP registered and still fail every call:
+   Only want the MCP server? `claude mcp add innoday -- uvx --from innoday mcp-server-innoday`.
+   Either way, confirm with `claude mcp list`.
 
-```bash
-innoday config show                        # confirm which profile is active
-innoday config set team-secret "<secret>"  # writes to the active profile
-```
+4. **Set up a project workspace**, once [SSH to GitHub](../getting-started/installation-and-setup-guide.md#create-an-ssh-key-and-add-it-to-github)
+   works. `innoday init` clones every repo of the project into
+   `~/workspaces/<org>/<project>` and writes the `.innoday/project.yml` that every command
+   reads.
 
-Configuration is **per profile** — the secret lives at
-`profiles.<current_profile>.platform.team_secret` in `~/.innoday/config.json`, not at the
-top level. Having it seeded on `default` while working on `dev` fails exactly as though it
-were never set, so check the profile before concluding the secret is missing.
+   ```bash
+   innoday projects list           # projects you can reach, each with its init command
+   innoday init <org>/<project>
+   cd ~/workspaces/<org>/<project>
+   innoday status                  # you, the project, its GitHub and board
+   ```
 
-Get the secret from whoever administers the API you are targeting. A purely local API
-has none. `/dev-check` checks for this specifically, because the symptom —
-uniform `401`s — reads like a network or auth bug rather than missing configuration.
+   `innoday init` with no argument sets up every project you can reach that is not on this
+   machine yet.
+
+**Keep it current** with `innoday upgrade`: it installs the newest CLI and refreshes your
+projects. Then run `/mcp reconnect` in Claude Code, because a running MCP server keeps the
+old version until it restarts. `innoday refresh`, run inside a workspace, re-pulls its repos
+and rebuilds its context.
+
+### When calls fail
+
+- A plain `401` from the CLI means your sign-in: run `innoday login` again.
+- An MCP `401` while the CLI works means the server started before you signed in and cached
+  the old state: `/mcp reconnect`.
+- An old workspace may ask you to run `innoday refresh` once to upgrade it. That is expected.
 
 ## Core commands
 
@@ -72,9 +91,8 @@ uniform `401`s — reads like a network or auth bug rather than missing configur
 innoday tickets list                      # tickets for the current project
 innoday tickets list --status IN_PROGRESS  # filter by status
 innoday tickets create                    # create a ticket
-innoday projects show <slug>              # project detail
-innoday orgs current                      # which org am I resolving to?
-innoday config show                        # current CLI configuration
+innoday status                            # am I OK, and is this project OK?
+innoday whoami                            # who am I signed in as?
 innoday ping api                          # is the API reachable?
 ```
 
@@ -103,4 +121,4 @@ output.
 
 - [Claude Code](claude.md#mcp-servers) — how MCP servers are registered and why they cache config
 - [Release Guide](../getting-started/release-guide.md) — releases are registered in InnoDay
-- [dev-check skill](../.claude/skills/dev-check/SKILL.md) — verifies CLI, config, MCP, and team secret
+- [dev-check skill](../.claude/skills/dev-check/SKILL.md) — verifies the CLI, sign-in, API and MCP server
