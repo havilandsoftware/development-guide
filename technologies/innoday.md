@@ -43,7 +43,7 @@ inside Claude Code instead: `/plugin marketplace add havilandsoftware/innoday`, 
 ```bash
 innoday tickets list                      # tickets for the current project
 innoday tickets list --status IN_PROGRESS  # filter by status
-innoday tickets create                    # create a ticket
+innoday tickets create "Title"            # create a ticket (title is required)
 innoday status                            # am I OK, and is this project OK?
 innoday whoami                            # who am I signed in as?
 innoday ping api                          # is the API reachable?
