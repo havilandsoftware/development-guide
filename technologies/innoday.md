@@ -24,47 +24,16 @@ working directory, by walking up to find `.innoday/project.yml`. There is no glo
 
 ## Install
 
+Install InnoDay early in [machine setup](../getting-started/installation-and-setup-guide.md),
+straight after uv. One package gives you both the `innoday` CLI and its MCP server:
+
 ```bash
 uv tool install innoday
-innoday config init
 ```
 
-Verify with `innoday --version`, then `innoday orgs current` to confirm it resolved your
-identity. Upgrade later with `uv tool upgrade innoday`.
-
-### MCP server
-
-Register the MCP server so Claude Code can read and write InnoDay directly:
-
-```bash
-claude mcp add innoday -- mcp-server-innoday
-```
-
-It reads the same `~/.innoday/config.json` the CLI uses — no additional environment
-variables. Confirm with `claude mcp list`.
-
-If MCP calls return `401` while the CLI works, the server started before the config was
-complete and cached the old values. Reconnect it with `/mcp reconnect`.
-
-### Gated APIs and the team secret
-
-A deployed InnoDay API gates every non-public route behind a team secret sent as an
-`X-Team-Secret` header. `innoday config init` does **not** seed it, so a machine can
-have the CLI installed and MCP registered and still fail every call:
-
-```bash
-innoday config show                        # confirm which profile is active
-innoday config set team-secret "<secret>"  # writes to the active profile
-```
-
-Configuration is **per profile** — the secret lives at
-`profiles.<current_profile>.platform.team_secret` in `~/.innoday/config.json`, not at the
-top level. Having it seeded on `default` while working on `dev` fails exactly as though it
-were never set, so check the profile before concluding the secret is missing.
-
-Get the secret from whoever administers the API you are targeting. A purely local API
-has none. `/dev-check` checks for this specifically, because the symptom —
-uniform `401`s — reads like a network or auth bug rather than missing configuration.
+For signing in, setting up your projects and connecting Claude Code, follow **Get started**
+and **Use it with Claude** on InnoDay's [PyPI page](https://pypi.org/project/innoday/). The minimum version is in the
+[radar](../radar/).
 
 ## Core commands
 
@@ -72,9 +41,8 @@ uniform `401`s — reads like a network or auth bug rather than missing configur
 innoday tickets list                      # tickets for the current project
 innoday tickets list --status IN_PROGRESS  # filter by status
 innoday tickets create                    # create a ticket
-innoday projects show <slug>              # project detail
-innoday orgs current                      # which org am I resolving to?
-innoday config show                        # current CLI configuration
+innoday status                            # am I OK, and is this project OK?
+innoday whoami                            # who am I signed in as?
 innoday ping api                          # is the API reachable?
 ```
 
@@ -103,4 +71,4 @@ output.
 
 - [Claude Code](claude.md#mcp-servers) — how MCP servers are registered and why they cache config
 - [Release Guide](../getting-started/release-guide.md) — releases are registered in InnoDay
-- [dev-check skill](../.claude/skills/dev-check/SKILL.md) — verifies CLI, config, MCP, and team secret
+- [dev-check skill](../.claude/skills/dev-check/SKILL.md) — verifies the CLI, sign-in, API and MCP server
