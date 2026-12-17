@@ -14,7 +14,8 @@ This installs Claude Code and the `/dev-check` skill. `/dev-check` then checks y
 the newest [technology radar](radar/) and gives you a checklist of what to install.
 
 At Haviland Software, once `/dev-check` has installed uv, install [InnoDay](technologies/innoday.md)
-with `uv tool install innoday`, then follow its setup steps on [PyPI](https://pypi.org/project/innoday/).
+with `uv tool install innoday`. Once SSH to GitHub works, follow its setup steps on
+[PyPI](https://pypi.org/project/innoday/).
 [Details ↓](#quick-start--dev-check)
 
 ---

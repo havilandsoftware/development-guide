@@ -21,7 +21,7 @@ This guide outlines the standard process for releasing applications to developme
 - Conduct a final review of the release notes
 
 ### 2. Tag Applications
-Use [blastoff](https://pypi.org/project/innoday-blastoff/) to tag applications across a GitHub topic: `blastoff release -c <alias>` (dry run) or add `--release` to execute.
+From the project's workspace, `innoday blastoff` shows what the release contains and tags nothing. Add `--release` to tag every repo of the project, after a confirmation; it tags with your own `gh` sign-in. See [InnoDay](../technologies/innoday.md).
 
 ### 3. Snapshot Database
 

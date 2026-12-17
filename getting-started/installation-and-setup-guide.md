@@ -54,7 +54,7 @@ every project is set up through it.
 | Git | `install-git.sh` (Ubuntu) or [git-scm.com](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) |
 | GitHub CLI (`gh`) | `install-gh.sh` (Ubuntu/Debian) or [cli.github.com](https://cli.github.com/) |
 | uv | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
-| InnoDay CLI | `uv tool install innoday` — then the setup steps on [PyPI](https://pypi.org/project/innoday/) |
+| InnoDay CLI | `uv tool install innoday` — setup on [PyPI](https://pypi.org/project/innoday/) once SSH to GitHub works |
 | Claude Code CLI | `curl -fsSL https://claude.ai/install.sh \| bash` |
 | Python | Provisioned per-project by `uv` — see below |
 | nvm | [nvm-sh/nvm](https://github.com/nvm-sh/nvm#installing-and-updating) |
@@ -89,7 +89,7 @@ use it: [InnoDay](../technologies/innoday.md).
 **Node.js — install via nvm, not your system package manager:**
 
 ```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.6/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 source ~/.bashrc
 
 nvm install 24

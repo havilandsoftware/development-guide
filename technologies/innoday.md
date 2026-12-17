@@ -32,7 +32,10 @@ uv tool install innoday
 ```
 
 For signing in, setting up your projects and connecting Claude Code, follow **Get started**
-and **Use it with Claude** on InnoDay's [PyPI page](https://pypi.org/project/innoday/). The minimum version is in the
+and **Use it with Claude** on InnoDay's [PyPI page](https://pypi.org/project/innoday/), once SSH to
+GitHub works. For the `/innoday:*` skills as well as the MCP server, install the plugin from
+inside Claude Code instead: `/plugin marketplace add havilandsoftware/innoday`, then
+`/plugin install innoday@innoday`. The minimum version is in the
 [radar](../radar/).
 
 ## Core commands
@@ -44,6 +47,7 @@ innoday tickets create                    # create a ticket
 innoday status                            # am I OK, and is this project OK?
 innoday whoami                            # who am I signed in as?
 innoday ping api                          # is the API reachable?
+innoday blastoff                          # what the release contains; --release tags it
 ```
 
 ## Use the CLI, not the API

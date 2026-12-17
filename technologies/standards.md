@@ -93,7 +93,7 @@ All applications use [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PA
 - `MINOR` — new features, backwards compatible
 - `PATCH` — bug fixes
 
-Version is bumped as part of the release process via [blastoff](https://pypi.org/project/innoday-blastoff/).
+Version is bumped as part of the release process via `innoday blastoff` (see the [Release Guide](../getting-started/release-guide.md)).
 
 **Python** — version in `pyproject.toml`:
 
