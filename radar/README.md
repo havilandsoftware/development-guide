@@ -3,7 +3,7 @@
 The versions, install links and install commands `/dev-check` uses. **This folder is the source of
 truth for version floors** — nowhere else in the guide repeats them.
 
-- One file per snapshot, named `YYYY-MM-DD.csv`. `LATEST` names the current one, and must always
+- One file per snapshot, named `YYYY-MM-DD.csv` (a second one the same day adds a letter: `YYYY-MM-DDb.csv`). `LATEST` names the current one, and must always
   be the name that sorts last (CI checks). `install.sh` and `/dev-check` use it unless you pass
   another.
 - Rows sorted by `technology`, case-insensitive. Fields are split on commas, so **no field may
@@ -36,4 +36,5 @@ Use a specific radar with:
 curl -fsSL https://raw.githubusercontent.com/havilandsoftware/development-guide/main/install.sh | sh -s -- 2026-09-28.csv
 ```
 
-The floors in these files were last verified 2026-07-29.
+The floors in the newest file were last verified 2026-12-17. TypeScript and pnpm stay on their
+current major (6 and 11): their next majors change project files, so moving them is a project decision.

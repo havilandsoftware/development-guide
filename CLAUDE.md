@@ -52,7 +52,7 @@ The team follows a feature-centric variant of git flow:
 ### Release Process
 When documenting release workflows, reference this standard flow:
 1. Close PRs and Tickets
-2. Tag Applications (using blastoff: `blastoff release -c <alias> --release`)
+2. Tag Applications (`innoday blastoff` to preview, `innoday blastoff --release` to tag)
 3. Snapshot Database
 4. Deploy to Development Environment
 5. Test in Development
