@@ -363,7 +363,7 @@ One table per section, in this order: context, Tier 1, git/SSH, InnoDay, project
 | Node.js | 24+ | v24.21.0 | ✅ |
 | ruff | 0.16+ | — | ❌ `uv tool install ruff` |
 | Vercel CLI | 54+ | — | ⚠️ platform CLI — install when you deploy to Vercel |
-| gcloud CLI | 578+ | — | ⚠️ platform CLI — offered below |
+| gcloud CLI | 596+ | — | ⚠️ platform CLI — offered below |
 
 ### Git Config & SSH
 

@@ -12,6 +12,9 @@ No `curl` yet (a fresh Ubuntu)? Use `wget -qO- …/install.sh | sh` with the sam
 
 This installs Claude Code and the `/dev-check` skill. `/dev-check` then checks your machine against
 the newest [technology radar](radar/) and gives you a checklist of what to install.
+
+At Haviland Software, install [InnoDay](technologies/innoday.md) next with `uv tool install innoday`,
+then follow its setup steps on [PyPI](https://pypi.org/project/innoday/).
 [Details ↓](#quick-start--dev-check)
 
 ---

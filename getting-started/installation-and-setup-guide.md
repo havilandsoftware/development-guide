@@ -54,7 +54,7 @@ every project is set up through it.
 | Git | `install-git.sh` (Ubuntu) or [git-scm.com](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) |
 | GitHub CLI (`gh`) | `install-gh.sh` (Ubuntu/Debian) or [cli.github.com](https://cli.github.com/) |
 | uv | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
-| InnoDay CLI | `uv tool install innoday`, then `innoday login` — see [InnoDay first](#innoday-first) |
+| InnoDay CLI | `uv tool install innoday` — then the setup steps on [PyPI](https://pypi.org/project/innoday/) |
 | Claude Code CLI | `curl -fsSL https://claude.ai/install.sh \| bash` |
 | Python | Provisioned per-project by `uv` — see below |
 | nvm | [nvm-sh/nvm](https://github.com/nvm-sh/nvm#installing-and-updating) |
@@ -73,25 +73,16 @@ linked docs.
 
 #### InnoDay first
 
-As soon as uv is installed, install InnoDay and sign in. The sign-in is the only credential;
-there is no team secret.
+Install InnoDay as soon as uv is installed. If `innoday` is not found afterwards, open a new
+terminal so `~/.local/bin` is on your `PATH`.
 
 ```bash
 uv tool install innoday
-innoday login            # opens your browser
-innoday whoami
 ```
 
-Once Claude Code is installed, add the InnoDay plugin from inside Claude Code. It brings the
-MCP server and the `/innoday:*` skills:
-
-```
-/plugin marketplace add havilandsoftware/innoday
-/plugin install innoday@innoday
-```
-
-You set up your first project under [Setup](#onboard-your-first-project), once SSH to GitHub
-works. Details and troubleshooting: [InnoDay](../technologies/innoday.md).
+Then follow **Get started** and **Use it with Claude** on InnoDay's
+[PyPI page](https://pypi.org/project/innoday/) to sign in, set up your projects and connect Claude Code. More on how we
+use it: [InnoDay](../technologies/innoday.md).
 
 **Node.js — install via nvm, not your system package manager:**
 
@@ -234,21 +225,6 @@ git clone git@github.com:havilandsoftware/development-guide.git
 
 That proves SSH works and gives you the `/interview` skill. You do not need the clone for
 `/dev-check` — see the next section.
-
-### Onboard Your First Project
-
-InnoDay clones every repo of a project into `~/workspaces/<org>/<project>` and writes the
-`.innoday/project.yml` every tool reads, so you never clone project repos by hand:
-
-```bash
-innoday projects list            # projects you can reach, each with its init command
-innoday init <org>/<project>
-cd ~/workspaces/<org>/<project>
-innoday status                   # you, the project, its GitHub and board
-```
-
-`innoday init` with no argument sets up every project you can reach. See
-[InnoDay](../technologies/innoday.md) for keeping it current.
 
 ### Install WSL (Windows only)
 

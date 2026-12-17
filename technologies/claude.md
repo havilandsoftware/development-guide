@@ -4,10 +4,10 @@ Claude Code is an AI-powered CLI tool that assists with software development tas
 
 ## Installation
 
-Install Claude Code CLI globally:
+Install Claude Code with Anthropic's native installer:
 
 ```bash
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
 For complete installation instructions, see the [Claude Code documentation](https://docs.claude.com/en/docs/claude-code).
